@@ -1,7 +1,8 @@
 # WRBench
 
-**Official toolkit and release artifacts for [WRBench](https://jinplu.github.io/WRBench/), a diagnostic benchmark for testing whether video world models preserve world state across camera motion.**
+**Official toolkit and release artifacts for [WRBench](https://jinplu.github.io/WRBench/) (AAAI 2027 Main Track), a diagnostic benchmark for testing whether video world models preserve world state across camera motion.**
 
+[![AAAI 2027](https://img.shields.io/badge/AAAI%202027-Main%20Track-2563eb)](https://arxiv.org/abs/2606.20545)
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2606.20545-b31b1b?logo=arxiv&logoColor=red)](https://arxiv.org/abs/2606.20545)
 [![Hugging Face Collection](https://img.shields.io/badge/Hugging%20Face-Collection-yellow?logo=huggingface)](https://huggingface.co/collections/WRBench/wrbench-current-world-models-lack-a-persistent-state-core)
 [![Leaderboard](https://img.shields.io/badge/Hugging%20Face-Leaderboard-yellow?logo=huggingface)](https://huggingface.co/spaces/WRBench/wrbench-leaderboard)
@@ -134,12 +135,12 @@ Rows without re-observation support are excluded from D5/D6 rather than counted 
 ## Citation
 
 ```bibtex
-@article{wrbench2026,
-  title   = {Current World Models Lack a Persistent State Core},
-  author  = {Jinpeng Lu and Dexu Zhu and Haoyuan Shi and Linghan Cai and Guo Tang and Yinda Chen and Jie Cao and Duyu Tang and Yi Zhang and Yong Dai and Xiaozhu Ju},
-  journal = {arXiv preprint arXiv:2606.20545},
-  year    = {2026},
-  url     = {https://arxiv.org/abs/2606.20545},
+@inproceedings{lu2027wrbench,
+  title     = {Current World Models Lack a Persistent State Core},
+  author    = {Jinpeng Lu and Dexu Zhu and Haoyuan Shi and Linghan Cai and Guo Tang and Yinda Chen and Xiancong Ren and Jie Cao and Duyu Tang and Yi Zhang and Yong Dai and Xiaozhu Ju},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2606.20545},
 }
 ```
 
