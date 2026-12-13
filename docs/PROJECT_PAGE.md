@@ -1,61 +1,51 @@
-# WRBench project page
+# WRBench Project Page
 
-Static site for **Current World Models Lack a Persistent State Core** (WRBench),
-served by **GitHub Pages** from this `docs/` folder at
-<https://jinplu.github.io/WRBench/>.
+Static project site for **Current World Models Lack a Persistent State Core** (WRBench, AAAI 2027 Main Track), served by **GitHub Pages** from this `docs/` folder at <https://jinplu.github.io/WRBench/>.
 
 ## Files
 
-- `index.html` — the single-page site.
-- `assets/` — figures, plots, forensics montages, logos, and case PNGs.
-- `videos/` — paper case-study clips referenced inline.
-- `.nojekyll` — disables Jekyll so `assets/` and underscores are served verbatim.
-- `robots.txt` — allows indexing.
+- `index.html` — semantic HTML5 shell and warm-paper design system (light and dark themes, Geist typography).
+- `data.js` — canonical AAAI-27 benchmark metadata, Table 1 to Table 4 numbers, Finding 1 to Finding 4 diagnostics, and showcase definitions (`window.WRBENCH_DATA`).
+- `app.js` — zero-dependency runtime (`window.WRB`), interactive Hero Cat Triad, Protocol verification drawer, sortable 23-model Flagship Leaderboard, 6-suite Multi-Model Video Arena (Grid, Focus, Wipe, and 6-Frame Strip), Findings workbench controller, and copyable CLI/BibTeX helpers.
+- `figs.js` — paper-anchored SVG-first dynamic Teaser (`#gapProof`, AAAI-27 Fig. 1) and Overview (`#protoFig`, AAAI-27 Fig. 2), linked 2D diagnostic frontier scatter (`#pareto`), and four interactive Finding charts (`#f1Chart` to `#f4Chart`).
+- `assets/` — geometric SVG favicon (`favicon.svg`), video posters (`posters/`), 6-frame video filmstrips (`strips/`), AAAI-27 Fig. 1 & Fig. 2 schematic source frames (`teaser/`, `overview/`), README overview image (`overview.png`), and institution logos (`logos/`).
+- `videos/` — 27 authentic web-optimized H.264 server clips covering all 6 AAAI-27 qualitative comparison suites and all 4 Fig. 1 re-observation failure modes.
+- `.nojekyll` — disables Jekyll so static files and underscores are served verbatim.
+- `robots.txt` — permits standard crawler indexing.
 
-## Traffic Counter
-
-The footer embeds a lightweight `visitor-badge.laobi.icu` SVG badge for page
-visits. It works on GitHub Pages without JavaScript or a backend, but it is a
-public external hit counter rather than strict unique-user analytics.
-
-## Local preview
+## Local Preview
 
 ```bash
 cd docs
 python3 -m http.server 8080
-# open the local preview URL shown by Python
+# open http://localhost:8080/
 ```
 
 ## Publish (GitHub Pages)
 
-The site deploys automatically once GitHub Pages is configured to serve the
-`docs/` folder of the `main` branch:
+The site requires no build step and deploys automatically from `main` branch `/docs`:
 
-1. Push to `https://github.com/JinPLu/WRBench`.
-2. Repo **Settings → Pages → Build and deployment**:
+1. Push to the canonical `wrbench` remote (`https://github.com/JinPLu/WRBench`).
+2. Under repository **Settings → Pages → Build and deployment**:
    - **Source**: *Deploy from a branch*
    - **Branch**: `main` / `/docs`
-3. The site goes live at `https://jinplu.github.io/WRBench/`.
+3. Verify the live site at <https://jinplu.github.io/WRBench/>.
 
-No build step is required — the page is plain HTML/CSS/JS with static assets.
+## Canonical Public Artifact Links
 
-## Public artifact links
-
-Keep the project page, GitHub README, Hugging Face cards, and issue replies
-aligned on these canonical URLs:
-
-- Paper: <https://arxiv.org/abs/2606.20545>
-- Hugging Face paper page: <https://huggingface.co/papers/2606.20545>
+- Project Page: <https://jinplu.github.io/WRBench/>
+- Paper (arXiv): <https://arxiv.org/abs/2606.20545>
+- Paper PDF: <https://arxiv.org/pdf/2606.20545>
+- GitHub Repository: <https://github.com/JinPLu/WRBench>
+- Hugging Face Paper: <https://huggingface.co/papers/2606.20545>
 - Hugging Face Collection: <https://huggingface.co/collections/WRBench/wrbench-current-world-models-lack-a-persistent-state-core>
-- Leaderboard: <https://huggingface.co/spaces/WRBench/wrbench-leaderboard>
-- Natural-25: <https://huggingface.co/datasets/WRBench/wrbench-natural25>
-- Results: <https://huggingface.co/datasets/WRBench/wrbench-results>
-- Human annotations: <https://huggingface.co/datasets/WRBench/wrbench-human-annotations>
-- Videos: <https://huggingface.co/datasets/WRBench/wrbench-videos>
+- Hugging Face Leaderboard: <https://huggingface.co/spaces/WRBench/wrbench-leaderboard>
+- Natural-25 Inputs: <https://huggingface.co/datasets/WRBench/wrbench-natural25>
+- Benchmark Results: <https://huggingface.co/datasets/WRBench/wrbench-results>
+- Generated Videos and Scores: <https://huggingface.co/datasets/WRBench/wrbench-videos>
+- Human Annotations: <https://huggingface.co/datasets/WRBench/wrbench-human-annotations>
 
-The project's Release resources section links directly to the public datasets
-and leaderboard. The project-page table preserves the 23-model paper results.
-The Hugging Face results dataset and leaderboard track subsequent public
-releases. Text-to-video addenda, including `minwm-wan-action2v`, are released
-separately in the results dataset as `wrbench_t2v_results.json` until the T2V
-target-certification policy is promoted into the main table.
+## Scope Notes
+
+- The project page preserves the frozen **23-configuration / 9,600-video** AAAI-27 paper benchmark (2,073 judgeable re-observation clips, calibrated with 4,302 human judgments over 1,741 video pairs).
+- Subsequent community releases are tracked externally on the linked Hugging Face Leaderboard Space and Results dataset.
