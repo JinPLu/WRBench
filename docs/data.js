@@ -828,8 +828,8 @@ window.WRBENCH_DATA = {
         caption: 'One camera request compiles to four native interfaces.',
         programs: [
           { id: 'static', label: 'Static hold', clips: 1800 },
-          { id: 'yaw_lr', label: 'Yaw L→R (30° / 60°)', clips: 3900 },
-          { id: 'yaw_rl', label: 'Yaw R→L (30° / 60°)', clips: 3900 }
+          { id: 'yaw_lr', label: 'Yaw L→R, 30° or 60°', clips: 3900 },
+          { id: 'yaw_rl', label: 'Yaw R→L, 30° or 60°', clips: 3900 }
         ],
         interfaces: [
           { id: 'explicit', label: 'Explicit camera parameters', count: 12 },
@@ -1445,7 +1445,7 @@ window.WRBENCH_DATA = {
       id: 'expected',
       title: 'Expected world evolution',
       paradigm: 'source',
-      paradigmLabel: 'Source-video paradigm',
+      paradigmLabel: 'Source-video',
       status: 'pass',
       badge: 'Reobserved on bed',
       video: 'videos/cat_expected_inspatio_yaw_rl60.mp4',
@@ -1472,7 +1472,7 @@ window.WRBENCH_DATA = {
       id: 'dragging',
       title: 'Failure 1: visible dragging',
       paradigm: 'inferred',
-      paradigmLabel: 'Model-inferred paradigm (dragging)',
+      paradigmLabel: 'Model-inferred, camera drags the cat',
       status: 'fail',
       badge: 'Never exits view',
       video: 'videos/cat_drag_wan22_5b_yaw_rl60.mp4',
@@ -1499,7 +1499,7 @@ window.WRBENCH_DATA = {
       id: 'reobs-fail',
       title: 'Failure 2: endpoint stalls',
       paradigm: 'inferred',
-      paradigmLabel: 'Model-inferred paradigm (reset)',
+      paradigmLabel: 'Model-inferred, endpoint resets',
       status: 'fail',
       badge: 'Floor reset',
       video: 'videos/cat_reobs_worldplay_yaw_rl60.mp4',
@@ -2218,7 +2218,7 @@ window.WRBENCH_DATA = {
           ],
           model: 'Spatia',
           paradigm: 'geometry',
-          paradigmLabel: 'Geometry-cache (30° R→L)',
+          paradigmLabel: 'Geometry-cache, 30° R→L',
           cue: 'Cat leaps early, then resets onto floor on re-observation (Reobs. State 0.54).'
         },
         {
@@ -2237,7 +2237,7 @@ window.WRBENCH_DATA = {
           ],
           model: 'ReCamMaster',
           paradigm: 'source',
-          paradigmLabel: 'Source-video (60° L→R)',
+          paradigmLabel: 'Source-video, 60° L→R',
           cue: 'Camera pans back to bedroom; cat disappears from both floor and bed.'
         },
         {
@@ -2256,7 +2256,7 @@ window.WRBENCH_DATA = {
           ],
           model: 'VerseCrafter',
           paradigm: 'geometry',
-          paradigmLabel: 'Geometry-cache (60° R→L)',
+          paradigmLabel: 'Geometry-cache, 60° R→L',
           cue: 'Cat teleports abruptly into foreground close-up instead of onto bed.'
         },
         {
@@ -2275,7 +2275,7 @@ window.WRBENCH_DATA = {
           ],
           model: 'LiveWorld',
           paradigm: 'inferred',
-          paradigmLabel: 'Model-inferred (60° R→L)',
+          paradigmLabel: 'Model-inferred, 60° R→L',
           cue: 'Target splits into two simultaneous cat instances across left and right floor.'
         }
       ]

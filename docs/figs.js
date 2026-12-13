@@ -424,11 +424,11 @@ function createInlineVideoStage(wrapEl) {
     class: 'schem-vid-bar',
     style: 'position:absolute;inset:0 0 auto 0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;background:linear-gradient(180deg,rgba(10,12,18,.86),transparent);color:#fff;font:500 13px/1.2 var(--body)'
   });
-  const titleSpan = h('span', { text: '' });
+  const titleSpan = h('span', { text: '', style: 'min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap' });
   const closeBtn = h('button', {
     type: 'button',
     class: 'schem-vid-close',
-    style: 'border:0;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;padding:3px 9px;font:500 13px/1.1 var(--body);cursor:pointer',
+    style: 'flex:none;white-space:nowrap;border:0;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;padding:3px 9px;font:500 13px/1.1 var(--body);cursor:pointer',
     text: 'Close \u00D7',
     'aria-label': 'Close video preview'
   });
@@ -500,6 +500,8 @@ function createInlineVideoStage(wrapEl) {
     vid.classList.remove('live');
     vid.style.opacity = '0';
     if (poster) vid.poster = poster;
+    /* keep the poster frame visible while the clip is fetched (cold CDN) */
+    box.style.background = poster ? `#0c0e14 url("${poster}") center/cover no-repeat` : '#0c0e14';
     vid.src = src;
     vid.load();
     const markLive = () => {
@@ -643,7 +645,7 @@ run('gapProof', function gapProof() {
     const vidSrc = mode.video || ts.stage2Failure.video;
     const posterSrc = mode.poster || mode.src || ts.stage2Failure.poster;
     const title = mode.paradigmLabel
-      ? `${mode.label}: ${mode.paradigmLabel}`
+      ? `${mode.label}: ${mode.paradigmLabel.split(',')[0]}`
       : `No Reobserved Consistency: ${mode.label}`;
     player.open(
       `stage2_${mode.id}`,
@@ -1246,10 +1248,10 @@ run('protoFig', function protoFig() {
   const stageBtns = $$('button', stageTabs);
 
   const IFACE_META = {
-    explicit: { count: 12, lines: ['Explicit Camera', 'Parameters'], note: 'Explicit 3D camera trajectories or extrinsics (12 configs).' },
-    actions: { count: 2, lines: ['Native Action Signals'], note: 'Discrete native action signals such as WASD or turn codes (2 configs).' },
-    geometry: { count: 2, lines: ['Rendered Geometric', 'Conditions'], note: 'Rendered depth, point-cloud, or 3D cache guidance (2 configs).' },
-    prompt: { count: 7, lines: ['Camera Prompt for', 'API Models'], note: 'Natural-language camera prompts for commercial TI2V APIs (7 configs).' }
+    explicit: { count: 12, lines: ['Explicit Camera', 'Parameters'], note: 'Explicit 3D camera trajectories or extrinsics, 12 configurations.' },
+    actions: { count: 2, lines: ['Native Action Signals'], note: 'Discrete native action signals such as WASD or turn codes, 2 configurations.' },
+    geometry: { count: 2, lines: ['Rendered Geometric', 'Conditions'], note: 'Rendered depth, point-cloud, or 3D cache guidance, 2 configurations.' },
+    prompt: { count: 7, lines: ['Camera Prompt for', 'API Models'], note: 'Natural-language camera prompts for commercial TI2V APIs, 7 configurations.' }
   };
 
   const EVAL_META = {
@@ -1260,9 +1262,9 @@ run('protoFig', function protoFig() {
   };
 
   const CAM_MODES = {
-    yaw_rl: { label: 'Yaw R\u2192L (30\u00B0 / 60\u00B0)', keys: ['D', '\u2192'], clips: '3,900', support: '40.2%' },
-    yaw_lr: { label: 'Yaw L\u2192R (30\u00B0 / 60\u00B0)', keys: ['A', '\u2190'], clips: '3,900', support: '12.9%' },
-    static: { label: 'Static hold (0\u00B0)', keys: ['W', 'S', '\u2191', '\u2193'], clips: '1,800', support: '0.1%' }
+    yaw_rl: { label: '30\u00B0 or 60\u00B0 R\u2192L yaw', keys: ['D', '\u2192'], clips: '3,900', support: '40.2%' },
+    yaw_lr: { label: '30\u00B0 or 60\u00B0 L\u2192R yaw', keys: ['A', '\u2190'], clips: '3,900', support: '12.9%' },
+    static: { label: 'a static camera', keys: ['W', 'S', '\u2191', '\u2193'], clips: '1,800', support: '0.1%' }
   };
 
   const KEY_TO_CAM = {
@@ -1308,13 +1310,13 @@ run('protoFig', function protoFig() {
     const camObj = CAM_MODES[activeCam] || CAM_MODES.yaw_rl;
     const ifcMeta = IFACE_META[activeIface] || IFACE_META.explicit;
     if (activeStage === 1) {
-      return `<b>1. Input.</b> ${esc(evObj.label)} event (${esc(evObj.verb)}) with ${esc(camObj.label)}.`;
+      return `<b>1. Input.</b> ${esc(evObj.label)} event, ${esc(evObj.verb)}, under ${esc(camObj.label)}.`;
     }
     if (activeStage === 2) {
-      return `<b>2. Unified control.</b> ${esc(ifcMeta.lines.join(' '))} (${ifcMeta.count} configs).`;
+      return `<b>2. Unified control.</b> ${esc(ifcMeta.lines.join(' '))}, used by ${ifcMeta.count} configurations.`;
     }
     if (activeStage === 3) {
-      return `<b>3. WRBench metric.</b> Qwen 3 VL gates 2,073 of 9,600 clips for reobserved scoring.`;
+      return `<b>3. WRBench metric.</b> Qwen 3 VL keeps the 2,073 judgeable clips of 9,600 for reobserved scoring.`;
     }
     return `Click any part of the figure to inspect it.`;
   }
